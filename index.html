@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Aarya, 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(170deg,#070b2a,#1a2168 55%,#4a2a7a) fixed;color:#fff6e3;font:17px/1.6 Jost,sans-serif;text-align:center}
+#sky{position:fixed;inset:0;pointer-events:none}
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 18px 90px;animation:in .7s}
+h1,h2,.count,figcaption,.paper{font-family:"Cormorant Garamond",serif}
+h1,h2{color:#f6cd6f;margin:0;line-height:1.15}
+h1{font-size:clamp(2.4rem,8vw,4rem)} .big{font-size:clamp(3rem,11vw,6.5rem)}
+p{margin:0;max-width:34em}
+button{font:500 1rem Jost,sans-serif;padding:12px 24px;border-radius:40px;border:1px solid #f6cd6f;background:#f6cd6f;color:#0d1240;cursor:pointer;transition:.25s}
+button:hover{box-shadow:0 0 22px #f6cd6f;transform:translateY(-2px)}
+.card{border:2px solid #f6cd6f;outline:1px solid #f6cd6f66;outline-offset:7px;border-radius:200px 200px 16px 16px;padding:70px 26px 34px;max-width:440px;background:#0b1040cc;box-shadow:0 0 50px #f6cd6f44;display:flex;flex-direction:column;align-items:center;gap:12px}
+.clock{width:110px;height:110px;border:3px solid #f6cd6f;border-radius:50%;position:relative}
+.clock:before,.clock:after{content:"";position:absolute;left:50px;bottom:52px;width:3px;height:40px;background:#fff6e3;transform-origin:bottom}
+.clock:after{height:36px;transform:rotate(-6deg);background:#f6cd6f}
+.count{font-size:min(50vw,16rem);color:#f6cd6f;text-shadow:0 0 50px #f6cd6f;animation:zoom 1s}
+.count.small{font-size:2.4rem}
+.city{position:absolute;bottom:0;left:0;right:0;height:70px;background:#05071c;clip-path:polygon(0 100%,0 50%,8% 50%,8% 20%,15% 20%,15% 65%,24% 65%,24% 5%,31% 5%,31% 55%,45% 55%,45% 30%,52% 30%,52% 70%,63% 70%,63% 10%,70% 10%,70% 50%,82% 50%,82% 25%,90% 25%,90% 60%,100% 60%,100% 100%)}
+figure{margin:0;width:min(330px,88vw);background:#fff8e9;color:#141a52;padding:12px;border:1px solid #f6cd6f;box-shadow:0 18px 40px #0008;transform:rotate(-1.5deg);animation:in .5s}
+.photo{position:relative;aspect-ratio:4/5;background:#d9d2ee;display:grid;place-items:center;font-size:.8rem;padding:8px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figcaption{font-size:1.3rem;padding-top:8px}
+.dots i{display:inline-block;width:9px;height:9px;margin:4px;border-radius:50%;background:#ffffff55}.dots i.on{background:#f6cd6f}
+.balloons{display:grid;grid-template-columns:repeat(2,130px);gap:44px 26px;margin:14px 0 30px}
+.balloon{height:155px;padding:8px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff6d0,#f6cd6f 40%,#b7832a);position:relative;animation:float 3s ease-in-out infinite alternate}
+.balloon:nth-child(even){animation-delay:-1.5s}
+.balloon:after{content:"";position:absolute;top:100%;left:50%;height:34px;border-left:1px solid #f6cd6f}
+.balloon.popping{animation:balloonPop .32s ease-out forwards;pointer-events:none}
+.balloon.popping:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid #fff3d6;animation:popRing .4s ease-out forwards}
+.balloon.popped{background:#0b104066;color:#f6cd6fcc;border:2px dashed #f6cd6f88;box-shadow:none;animation:none}
+.balloon.popped:after{border-left-color:#f6cd6f44}
+.balloon.popped:before{content:"✓";position:absolute;top:10px;right:14px;font-size:.95rem;color:#f6cd6f}
+.balloon.popped:hover{background:#f6cd6f26;color:#fff6e3;box-shadow:0 0 18px #f6cd6f66}
+.wish-card{border:2px solid #f6cd6f;outline:1px solid #f6cd6f66;outline-offset:7px;border-radius:22px;padding:42px 30px;max-width:520px;width:min(520px,92vw);background:#0b1040dd;box-shadow:0 0 50px #f6cd6f44;display:flex;flex-direction:column;align-items:center;gap:14px;animation:wishIn .6s ease-out}
+.wish-num{font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:#f6cd6fcc}
+.wish-card h2{font-size:clamp(2.2rem,7vw,3.1rem)}
+.wish-card hr{border:0;border-top:2px solid #f6cd6f88;width:80px;margin:2px auto}
+.wish-text{font:500 clamp(1.35rem,4.5vw,1.8rem)/1.45 "Cormorant Garamond",serif;color:#fff6e3;max-width:24em}
+.wish-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+.btn-ready{animation:glowPulse 1.8s ease-in-out infinite}
+@keyframes balloonPop{0%{transform:scale(1);opacity:1}35%{transform:scale(1.25);opacity:1}100%{transform:scale(.15);opacity:0}}
+@keyframes popRing{from{transform:scale(.7);opacity:1}to{transform:scale(1.85);opacity:0}}
+@keyframes wishIn{from{opacity:0;transform:scale(.88) translateY(18px)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 10px #f6cd6f66}50%{box-shadow:0 0 28px #f6cd6f}}
+.env{width:min(300px,82vw);height:190px;margin:50px 0 10px;background:#f6ead0;border:2px solid #d9a93f;position:relative;box-shadow:0 0 40px #f6cd6f55}
+.env:before{content:"";position:absolute;inset:0;bottom:45%;background:#ead7ad;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.9s}
+.env.open:before{transform:rotateX(180deg)}
+.paper{width:min(680px,100%);background:#fbf4e2;color:#141a52;text-align:left;font-size:1.22rem;line-height:1.65;padding:34px 24px;box-shadow:0 20px 50px #0009;transform-origin:left;animation:turn .9s}
+.paper h2{color:#141a52;text-align:center}.paper p{margin:0 0 1em;max-width:none}
+.paper hr{border:0;border-top:2px solid #d9a93f;width:90px;margin:16px auto 24px}.paper small{display:block;text-align:right}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes zoom{from{opacity:0;transform:scale(1.8)}}
+@keyframes float{to{translate:0 -12px}}
+@keyframes turn{from{opacity:0;transform:perspective(1200px) rotateY(-70deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* Videos */
+.photo{overflow:hidden}
+.photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.dots button{width:14px;height:14px;padding:0;margin:4px;border:0;background:#ffffff55}
+.dots button.on{background:#f6cd6f}
+/* Chaand */
+.moon{position:fixed;top:6vh;right:8vw;width:64px;height:64px;border-radius:50%;box-shadow:-16px 10px 0 #ffe9ad;filter:drop-shadow(0 0 18px #f6cd6f);transform:rotate(-15deg);pointer-events:none}
+/* Ghadi */
+.clock{width:140px;height:140px;box-shadow:0 0 30px #f6cd6f66,inset 0 0 20px #f6cd6f33}
+.clock:before,.clock:after{left:65px;bottom:67px}
+.clock b{position:absolute;font:700 1rem "Cormorant Garamond",serif;color:#f6cd6f;left:50%;top:50%;translate:-50% -50%}
+.clock b:nth-child(1){top:14%}.clock b:nth-child(2){left:87%}.clock b:nth-child(3){top:86%}.clock b:nth-child(4){left:13%}
+/* Countdown ring */
+.count{width:min(75vw,22rem);aspect-ratio:1;display:grid;place-items:center;border:2px solid #f6cd6f;border-radius:50%;font-size:min(38vw,11rem);box-shadow:0 0 60px #f6cd6f55,inset 0 0 60px #7a4fc0}
+.count.small{width:auto;aspect-ratio:auto;border:0;box-shadow:none;font-size:2.4rem}
+.big{text-shadow:0 0 30px #f6cd6f88}
+/* Shehar ki khidkiyan */
+.city{height:120px;background:repeating-linear-gradient(90deg,transparent 0 11px,#05071c 11px 24px),repeating-linear-gradient(#05071c 0 12px,#f6cd6f 12px 16px),#05071c}
+/* Lifafa */
+.env-hint{color:#f6cd6f;font:500 1.05rem Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-top:10px;animation:hintPulse 2s ease-in-out infinite;transition:opacity .4s}
+.env-hint.hide{opacity:0;animation:none}
+.env{height:200px;margin:70px 0 20px;background:#e3cc98;perspective:800px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .3s,box-shadow .3s}
+.env:not(.open):hover,.env:not(.open):focus-visible{transform:translateY(-6px) scale(1.03);box-shadow:0 0 55px #f6cd6faa;outline:none}
+.env.open{cursor:default}
+@keyframes hintPulse{0%,100%{opacity:.65}50%{opacity:1}}
+.env:before{display:none}
+.env>div{position:absolute}
+.note{inset:14px 18px;background:#fffaf0;color:#141a52;font:700 1.5rem "Cormorant Garamond",serif;padding-top:14px;transition:translate 1s .7s;z-index:1}
+.pocket{inset:0;background:#f6ead0;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.flap{left:0;right:0;top:0;height:60%;background:#ecd9ac;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+.seal{left:calc(50% - 24px);top:90px;width:48px;height:48px;border-radius:50%;background:#c9972f;color:#fff6e3;font:700 1.5rem/48px "Cormorant Garamond",serif;z-index:4;transition:opacity .3s}
+.open .flap{transform:rotateX(180deg);z-index:0}.open .note{translate:0 -85px}.open .seal{opacity:0}
+/* Letter paper */
+.paper{background:repeating-linear-gradient(#0000 0 3px,#8a6a2a08 3px 4px),#fbf4e2;border:1px solid #d9a93f;outline:1px solid #d9a93f88;outline-offset:-9px}
+.paper.out{animation:away .6s forwards;pointer-events:none}
+@keyframes away{to{opacity:0;transform:perspective(1200px) rotateY(-85deg)}}
+
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="moon"></div>
+<main id="app"></main>
+<script>
+// Yahan naam, messages aur photos badal sakte ho
+const CONFIG = {
+  name: "Aarya",      // jiske liye website hai
+  sender: "Varad",    // bhejne wala (letter.js mein sign bhi hai)
+  newYear: "May this new year bring beautiful memories, happiness and countless reasons to smile.",
+  // VIDEOS: assets/videos/ folder mein EXACTLY yahi naam se 5 videos daalo
+  memories: [
+    { src: "assets/videos/memory-01.mp4", caption: "Where a memory began" },   // VIDEO 1: memory-01.mp4
+    { src: "assets/videos/memory-02.mp4", caption: "One of those good days" }, // VIDEO 2: memory-02.mp4
+    { src: "assets/videos/memory-03.mp4", caption: "Laughing over nothing" },  // VIDEO 3: memory-03.mp4
+    { src: "assets/videos/memory-04.mp4", caption: "Worth remembering" },      // VIDEO 4: memory-04.mp4
+    { src: "assets/videos/memory-05.mp4", caption: "Here's to more" }          // VIDEO 5: memory-05.mp4
+  ],
+  wishes: [ // 4 balloons
+    ["Happiness", "May your life always be filled with happiness, genuine smiles and beautiful moments."],
+    ["Success", "May every dream you're working towards become a reality. May your efforts bring you the success you deserve."],
+    ["Good Health", "May you always have good health, peace of mind, strength and endless positive energy."],
+    ["Beautiful Memories", "May 2027 bring you unforgettable experiences, wonderful surprises and memories worth keeping forever."]
+  ],
+  final: ["Aarya, may this year bring you everything your heart wishes for.", "Thank you for being a beautiful part of my journey."]
+};
+
+
+// Letter ke 2 pages. Khali line = naya paragraph
+const LETTER = [
+{ title: "A Few Words From My Heart", text: `Dear Aarya,
+
+As 2026 comes to an end and we're about to welcome 2027, I wanted to do something a little special for you.
+
+Before this year becomes a memory, I just want to say that I'm genuinely grateful to have you in my life.
+
+You know, every year brings different people, different experiences and countless memories. But some friendships become a really beautiful part of our journey, and I'm glad ours is one of them.
+
+Thank you for being there whenever I needed someone. Thank you for standing by me, listening to my endless talks, understanding my thoughts and supporting me even during moments when I couldn't explain myself properly.
+
+Sometimes, I might talk too much, act silly, overthink things or simply become difficult to understand. But you have always tried to understand me, and honestly, that means a lot.
+
+I'm thankful for every conversation, every laugh, every random moment and every little memory we've created.
+
+Maybe I don't express it every time, but your friendship genuinely matters to me.
+
+As we leave 2026 behind, I hope you remember that you made a difference in someone's year, and that someone is me.
+
+I don't know what all 2027 has planned for us, but I really hope it brings us even more reasons to smile, laugh and create memories together.
+
+And before this year ends, there's something more I want you to know...
+
+You are truly appreciated, Aarya. More than words can sometimes explain.
+
+Let's turn the page and welcome another beautiful year!` },
+{ title: "My Wishes For Your 2027", text: `First, I want to say THANK YOU.
+
+Thank you for every time you stood by me.
+
+Thank you for understanding me, supporting me, listening to me and being patient with me.
+
+Thank you for being someone I can talk to without thinking twice.
+
+And Aarya, I also want to say SORRY.
+
+If there were ever moments when I hurt you through my words, actions or behaviour, knowingly or unknowingly, I'm genuinely sorry.
+
+If I ever misunderstood you, made you feel bad or disappointed you, please forgive me.
+
+I know I'm not perfect, and sometimes I might make mistakes without even realising how they affect someone else. But I never want you to feel that your feelings or our friendship don't matter to me.
+
+I hope we always have the understanding to talk things out, forgive each other and keep our friendship beautiful.
+
+AND NOW, MY WISHES FOR YOU IN 2027!
+
+Aarya, I genuinely wish that 2027 becomes one of the most beautiful years of your life.
+
+May every wish you've made silently come true.
+
+May every dream you've been working towards become a reality.
+
+May you achieve everything you've been hoping for, and may life surprise you with opportunities even better than the ones you've imagined.
+
+I wish you endless happiness, good health, peace of mind, success and countless beautiful moments.
+
+May you always have reasons to smile, people who genuinely care about you and the courage to chase every dream in your heart.
+
+Whenever things get difficult, I hope you find the strength to keep going. And whenever something wonderful happens, I hope you get to enjoy every little bit of it.
+
+Never underestimate yourself. Never stop believing in your dreams. You deserve all the beautiful things life has to offer.
+
+AND ONE LAST WISH...
+
+I hope our friendship stays strong, genuine and beautiful throughout 2027 and for all the years that follow.
+
+I hope we continue making memories, having random conversations, laughing over silly things and being there for each other.
+
+Life will change, years will pass and we'll both have our own journeys, but I genuinely hope our friendship remains a constant beautiful part of them.
+
+Thank you for being a part of my 2026.
+
+And here's to having you as a part of my 2027 too!
+
+HAPPY NEW YEAR 2027, AARYA!
+
+May this year be kinder to you, brighter for you and full of everything your heart wishes for.
+
+Keep smiling, keep growing, keep achieving and keep shining.
+
+Here's to new beginnings, beautiful memories and a friendship that I hope lasts forever.
+
+With lots of gratitude and best wishes,
+
+Varad ❤️` }
+];
+
+
+const app = document.getElementById("app");
+let timer, slide = 0, party = false, popping = false;
+const popped = new Set();
+function show(html, fireworks = false) {
+  clearInterval(timer);
+  clearTimeout(timer);
+  popping = false;
+  party = fireworks;
+  app.innerHTML = `<section>${html}</section>`;
+  scrollTo(0, 0);
+}
+const btn = (label, fn) => `<button onclick="${fn}">${label}</button>`;
+
+// SECTION 01: Invitation
+function invite() {
+  show(`<div class="card"><p>For ${CONFIG.name}</p><p>You are invited</p><h1>One minute to midnight</h1>
+  <div class="clock"><b>XII</b><b>III</b><b>VI</b><b>IX</b></div><p>A little celebration for 2027, made especially for you.</p>${btn("Begin the experience", "countdown()")}</div>`);
+}
+// SECTION 02: Countdown
+function countdown() {
+  let n = 10;
+  const draw = () => app.innerHTML = `<section><div class="count">${n}</div></section>`;
+  show(""); draw();
+  timer = setInterval(() => --n > 0 ? draw() : celebrate(), 1000);
+}
+// SECTION 03
+function celebrate() {
+  show(`<p>Cheers to a New Year</p><h1 class="big">HAPPY NEW YEAR 2027</h1><p>${CONFIG.newYear}</p>${btn("See our memories", "memories()")}<div class="city"></div>`, true);
+}
+// SECTION 04: 5 videos (naam js/config.js mein). Video na mile to filename dikhega
+function memories() {
+  const m = CONFIG.memories[slide];
+  show(`<h2>Your 2026, in moments</h2><p>Some moments become memories that stay forever.</p>
+  <figure><div class="photo"><span>Add ${m.src}</span><video src="${m.src}" controls playsinline preload="metadata" onerror="this.remove()"></video></div><figcaption>${m.caption}</figcaption></figure>
+  <div>${btn("Previous", "move(-1)")} ${btn("Next", "move(1)")}</div>
+  <div class="dots">${CONFIG.memories.map((_, i) => `<button aria-label="Video ${i + 1}" onclick="slide=${i};memories()" class="${i == slide ? "on" : ""}"></button>`).join("")}</div>${btn("To the next", "wishes()")}`);
+}
+function move(d) { slide = (slide + d + 5) % 5; memories(); }
+// SECTION 05: 4 balloons, each pops with confetti and opens its own wish page
+function wishes() {
+  const allDone = popped.size === CONFIG.wishes.length;
+  const subtitle = allDone
+    ? "All 4 wishes opened! Tap any balloon to read again."
+    : "Tap a balloon to pop it";
+  show(`<h2>Four wishes for your 2027</h2><p>${subtitle}</p><div class="balloons">${CONFIG.wishes.map((w, i) =>
+    `<button class="balloon${popped.has(i) ? " popped" : ""}" onclick="popBalloon(${i}, this)">${w[0]}</button>`).join("")}</div><button class="${allDone ? "btn-ready" : ""}" onclick="envelope()">One last thing...</button>`);
+}
+function popBalloon(i, el) {
+  if (popping) return;
+  popping = true;
+  const rect = el.getBoundingClientRect();
+  spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
+  popped.add(i);
+  el.classList.remove("popped");
+  el.classList.add("popping");
+  timer = setTimeout(() => wishPage(i), 680);
+}
+function wishPage(i) {
+  const w = CONFIG.wishes[i];
+  const allDone = popped.size === CONFIG.wishes.length;
+  const nextBtn = allDone ? btn("One last thing...", "envelope()") : "";
+  show(`<article class="wish-card"><span class="wish-num">Wish 0${i + 1} / 04</span><h2>${w[0]}</h2><hr><p class="wish-text">${w[1]}</p></article><div class="wish-actions">${btn("← Back to balloons", "wishes()")} ${nextBtn}</div>`);
+}
+// SECTION 06: Clickable envelope (no button), phir 2 pages
+function envelope() {
+  show(`<h2>A little something for you, ${CONFIG.name}</h2><p>Before we step into another year, there are a few things I wanted to tell you.</p>
+  <p class="env-hint" id="env-hint">Open your envelope</p>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open your envelope" onclick="openEnv()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEnv()}"><div class="note">For ${CONFIG.name}</div><div class="pocket"></div><div class="flap"></div><div class="seal">V</div></div>`);
+}
+function openEnv() {
+  const e = document.getElementById("env");
+  if (!e || e.classList.contains("open")) return;
+  const hint = document.getElementById("env-hint");
+  if (hint) hint.classList.add("hide");
+  e.classList.add("open");
+  timer = setTimeout(() => page(0), 1900);
+}
+function page(i) {
+  const p = LETTER[i];
+  const end = i == 0
+    ? `<p>There's a little more I want to say...</p>${btn("Turn the page →", "turn(1)")}`
+    : `<p>Two pages, countless feelings. One beautiful friendship.</p>${btn("← Back to page 01", "turn(0)")} ${btn("Finish reading", "finale()")}`;
+  show(`<article class="paper"><h2>${p.title}</h2><hr>${p.text.split("\n\n").map(t => `<p>${t}</p>`).join("")}<small>0${i + 1} / 02</small></article>${end}`);
+}
+// Page palatne ka animation
+function turn(i) {
+  const paper = document.querySelector(".paper");
+  if (paper.classList.contains("out")) return;
+  paper.classList.add("out");
+  timer = setTimeout(() => page(i), 600);
+}
+// SECTION 07
+function finale() {
+  show(`<h1 class="big">Welcome, 2027</h1><h2>A New Year. New Dreams. Beautiful Memories.</h2><p>${CONFIG.final[0]}</p><p>${CONFIG.final[1]}</p><p class="count small">Happy New Year 2027!</p>${btn("Replay the experience", "slide=0;popped.clear();invite()")}<div class="city"></div>`, true);
+}
+
+// Stars, fireworks aur colorful confetti
+const c = document.getElementById("sky"), x = c.getContext("2d");
+let stars = [], sparks = [], confetti = [];
+const CONFETTI_COLORS = ["#ff5e7e", "#ffd166", "#06d6a0", "#4cc9f0", "#f77f00", "#c77dff", "#ffe66d", "#ff85a1", "#72efdd", "#fff6e3"];
+function spawnConfetti(px, py, count = 80) {
+  for (let k = 0; k < count; k++) {
+    const a = Math.random() * Math.PI * 2;
+    const speed = 2.5 + Math.random() * 7.5;
+    confetti.push({
+      x: px,
+      y: py,
+      vx: Math.cos(a) * speed,
+      vy: Math.sin(a) * speed - (2.2 + Math.random() * 3),
+      w: 6 + Math.random() * 6,
+      h: 4 + Math.random() * 5,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - .5) * .28,
+      wobble: Math.random() * Math.PI * 2,
+      shape: Math.random() < .25 ? "circle" : "rect",
+      life: 130 + (Math.random() * 55 | 0),
+      maxLife: 185,
+      col: CONFETTI_COLORS[Math.random() * CONFETTI_COLORS.length | 0]
+    });
+  }
+}
+const dust = Array.from({ length: 35 }, () => [Math.random(), Math.random(), 1 + Math.random() * 2]);
+function size() {
+  c.width = innerWidth; c.height = innerHeight;
+  stars = Array.from({ length: 110 }, () => [Math.random() * c.width, Math.random() * c.height, Math.random() * 6]);
+}
+addEventListener("resize", size); size();
+(function loop(t = 0) {
+  x.clearRect(0, 0, c.width, c.height);
+  for (const s of stars) { x.fillStyle = `rgba(255,240,200,${.4 + .4 * Math.sin(t / 700 + s[2])})`; x.fillRect(s[0], s[1], 2, 2); }
+  for (const d of dust) {
+    d[1] = (d[1] - d[2] * .0004 + 1) % 1;
+    x.fillStyle = "rgba(246,205,111,.45)"; x.beginPath(); x.arc(d[0] * c.width, d[1] * c.height, d[2], 0, 7); x.fill();
+  }
+  if (party && Math.random() < .05) {
+    const px = Math.random() * c.width, py = Math.random() * c.height * .5, col = ["#ffd36b", "#c9a7ff", "#fff3d6"][Math.random() * 3 | 0];
+    for (let k = 0; k < 40; k++) { const a = k / 40 * 6.283, v = 1 + Math.random() * 2; sparks.push({ x: px, y: py, dx: Math.cos(a) * v, dy: Math.sin(a) * v, l: 70, col }); }
+  }
+  sparks = sparks.filter(p => p.l-- > 0);
+  for (const p of sparks) { p.x += p.dx; p.y += p.dy; p.dy += .025; x.globalAlpha = p.l / 70; x.fillStyle = p.col; x.fillRect(p.x, p.y, 3, 3); }
+  confetti = confetti.filter(p => p.life-- > 0 && p.y < c.height + 40);
+  for (const p of confetti) {
+    p.vx *= .985;
+    p.vy = p.vy * .99 + .14;
+    p.x += p.vx + Math.sin(t / 180 + p.wobble) * .7;
+    p.y += p.vy;
+    p.rot += p.vrot;
+    x.save();
+    x.globalAlpha = Math.min(1, p.life / 45);
+    x.translate(p.x, p.y);
+    x.rotate(p.rot);
+    x.fillStyle = p.col;
+    if (p.shape === "circle") { x.beginPath(); x.arc(0, 0, p.h * .65, 0, Math.PI * 2); x.fill(); }
+    else { x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+    x.restore();
+  }
+  x.globalAlpha = 1;
+  requestAnimationFrame(loop);
+})();
+invite();
+
+</script>
+</body>
+</html>
